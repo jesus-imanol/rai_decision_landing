@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>RAI Decisión · Asistente de decisión para cuentas por pagar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F8FAFC;
+    --bg-card:#FFFFFF;
+    --surface-dark:#0F172A;
+    --ink:#0F172A;
+    --ink-soft:#475569;
+    --ink-muted:#64748B;
+    --accent:#2563EB;
+    --accent-hover:#3B82F6;
+    --accent-soft:#DBEAFE;
+    --accent-deep:#1E40AF;
+    --border:#E2E8F0;
+    --border-strong:#CBD5E1;
+    --success:#22C55E;
+  }
+  html{ scroll-behavior:smooth; }
+  html, body{ background:var(--bg); color:var(--ink); font-family:'Inter', ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  .h-display{ font-weight:800; letter-spacing:-0.02em; line-height:1.02; }
+  .h-section{ font-weight:800; letter-spacing:-0.02em; line-height:1.05; }
+  .eyebrow{ font-weight:600; text-transform:uppercase; letter-spacing:0.14em; font-size:0.72rem; color:var(--accent); }
+  .body-lg{ font-size:1.0625rem; line-height:1.6; color:var(--ink-soft); }
+
+  .card{
+    background: var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:1rem;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+    padding:2rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.10), 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  }
+
+  .btn-primary{
+    background: var(--accent);
+    color:#fff;
+    border-radius:0.625rem;
+    padding:0.875rem 1.5rem;
+    font-weight:600;
+    font-size:0.95rem;
+    display:inline-flex; align-items:center; gap:0.5rem;
+    transition: background .15s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  .btn-primary:hover{ background: var(--accent-hover); box-shadow: 0 0 0 4px rgba(37,99,235,0.20); }
+  .btn-primary:active{ transform: translateY(1px); }
+
+  .btn-secondary{
+    background: var(--bg-card);
+    color: var(--ink);
+    border:1px solid var(--border);
+    border-radius:0.625rem;
+    padding:0.875rem 1.5rem;
+    font-weight:600;
+    font-size:0.95rem;
+    display:inline-flex; align-items:center; gap:0.5rem;
+    transition: border-color .2s ease, background .15s ease;
+  }
+  .btn-secondary:hover{ border-color: var(--border-strong); background:#FAFBFD; }
+
+  .badge{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background: var(--accent-soft); color: var(--accent-deep);
+    border-radius:9999px; padding:0.3rem 0.8rem;
+    font-size:0.8125rem; font-weight:500;
+  }
+  .pill-plain{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:#FFFFFF; border:1px solid var(--border);
+    color: var(--ink-soft);
+    border-radius:9999px; padding:0.45rem 0.85rem;
+    font-size:0.8125rem; font-weight:500;
+  }
+  .pill-plain .dot{ width:6px; height:6px; border-radius:999px; background:var(--accent); }
+
+  .hero-bg{
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 25%, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0) 70%),
+      linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 50%, #FFFFFF 100%);
+  }
+  .dot-grid{
+    background-image: radial-gradient(circle, rgba(37,99,235,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .quote-bar{ border-left: 3px solid var(--accent); }
+  .check-chip{
+    width:28px; height:28px; border-radius:8px;
+    background:#DCFCE7; color:var(--success);
+    display:inline-flex; align-items:center; justify-content:center;
+    border:1px solid #BBF7D0;
+  }
+  .step-num{
+    font-weight:800; font-size:3rem; color:var(--accent); letter-spacing:-0.03em; line-height:1;
+  }
+  .wordmark{ font-weight:800; letter-spacing:-0.02em; }
+  .wordmark .first{ color:var(--ink); }
+  .wordmark .accent{ color:var(--accent); }
+
+  .fade-in{ opacity:0; transform: translateY(8px); animation: fadein .65s ease forwards; }
+  .fade-in.d1{ animation-delay:.05s; } .fade-in.d2{ animation-delay:.15s; }
+  .fade-in.d3{ animation-delay:.25s; } .fade-in.d4{ animation-delay:.35s; }
+  @keyframes fadein{ to{ opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!--
+  REFERENCIA DE COPY Y ESTRUCTURA (fuente de verdad).
+  El proyecto Next.js consume estos textos literalmente desde los componentes en app/_components/.
+  Mantener este archivo sincronizado si se cambian textos.
+
+  ===== HERO =====
+  Wordmark: "RAI" (ink) + "Decisión" (accent)
+  Nav: "Iniciar sesión →"
+  Badge: "⦿ Fase de validación temprana"
+  H1 línea 1 (ink): "Decidir a quién pagar primero"
+  H1 línea 2 (ink-soft): "sin perder la semana en hojas de cálculo."
+  Subtítulo: "Consolidamos Excel, ERP y correo en un solo lugar. La red neuronal prioriza con criterios visibles y editables — y tú conservas la decisión final."
+  CTA primario: "Iniciar sesión →"
+  CTA secundario: "Ver cómo funciona"
+  Pills:
+    - "Lógica visible, no caja negra"
+    - "Humano en la decisión final"
+    - "Trazabilidad del 100% de decisiones"
+
+  ===== ANTES =====
+  Eyebrow: "EL ANTES"
+  H2: "Cada miércoles," + (ink-soft) "la misma película."
+  Lead: "El presupuesto no alcanza para pagar todo lo vencido. La información está dispersa entre el ERP, el reporte de antigüedad, correos del proveedor y mensajes de WhatsApp. El equipo prioriza proveedor por proveedor, con criterios que cambian según quién esté revisando esa semana."
+  Cards (4):
+    1. FileSpreadsheet · "Datos fragmentados" · "El reporte de antigüedad, las facturas en Excel, las órdenes de compra y los acuerdos con el proveedor viven en lugares distintos. Reconciliarlos toma horas."
+    2. Scale · "Criterios inconsistentes" · "Lo que esta semana fue \"urgente\" la próxima ya no lo es. La priorización depende del estado de ánimo y de quién pregunte más fuerte."
+    3. EyeOff · "Cero trazabilidad" · "Si alguien pregunta por qué se pagó a un proveedor antes que a otro, la respuesta es \"porque sí\". No queda registro de cómo se decidió."
+    4. Repeat · "Sin memoria entre semanas" · "Cada lunes se empieza desde cero. Lo que pasó la semana anterior — montos que cambiaron, buckets que avanzaron, pagos completados — no se ve en ningún lado."
+
+  ===== DESPUÉS =====
+  Eyebrow: "EL DESPUÉS"
+  H2: "Una sola lectura," + (ink-soft) "clara y justificable."
+  Quote: «Antes revisábamos proveedor por proveedor. Ahora llegamos a la sesión semanal con una primera lectura clara, ordenada y justificable.»
+  Quote cite: "— Criterio rector del proyecto"
+  Cards (4) con check-chip verde:
+    1. "Una sola fuente" · "El sistema lee los reportes XLSX o CSV de tu ERP y permite añadir tus facturas tal como las tienes. Sin migración, sin pedirle nada nuevo al equipo. La capa de ingesta reconcilia automáticamente contra el estado de la semana anterior."
+    2. "Score explicable por 5 bloques" · "Cada recomendación se descompone en Criticidad Operativa, Urgencia Financiera, Calidad Documental, Riesgo/Excepción y Ajuste por Presupuesto. Ningún número es una caja negra."
+    3. "Humano siempre al frente" · "Aprobar, ajustar monto, cambiar prioridad, marcar excepción o pedir documentación. El sistema sugiere; tú decides. Cada acción queda registrada."
+    4. "Memoria entre semanas" · "Cada miércoles ves qué cambió desde el ciclo anterior: facturas nuevas, montos modificados, buckets que avanzaron, pagos completados. La operación deja de ser amnésica."
+
+  ===== CÓMO FUNCIONA =====
+  Eyebrow: "CÓMO FUNCIONA"
+  H2: "Cinco pasos." + (ink-soft) " Un ciclo semanal. Cero magia."
+  Lead: "En el paso 02 el flujo se ramifica: solo las facturas priorizables avanzan al cálculo del score. Las otras dos rutas siguen su tratamiento por separado."
+  Steps (5):
+    01 "Recepción del reporte" · "Sube el aging report semanal (XLSX o CSV). El sistema infiere el formato, valida campos y muestra una preview antes de tocar nada."
+    02 "Clasificación de proveedores" · "El router asigna cada factura a una de tres rutas: priorizable, requiere revisión documental o excepción manual."
+    03 "Cálculo del score" · "Para las priorizables, la red neuronal genera un score por cinco bloques visibles. Mismo input, mismo output. Reproducible."
+    04 "Prereporte semanal" · "El miércoles a las 09:00 el ciclo se crea automáticamente. Recibes una lista priorizada con razón explicable por cada recomendación."
+    05 "Validación humana" · "Apruebas, ajustas o rechazas. Cualquier divergencia frente al sistema queda registrada con contexto completo para auditoría."
+  Routes (chips después del paso 02):
+    - "Requiere revisión documental" (inactiva)
+    - "Priorizable" (activa, lleva al paso 03)
+    - "Excepción manual" (inactiva)
+
+  Subsección score:
+    Eyebrow: "SCORE EXPLICABLE"
+    H3: "Cinco bloques." + (ink-soft) " Cada uno visible y editable."
+    Lead: "Para las facturas priorizables, la red neuronal calcula un score por cinco bloques. Mismo input, mismo output. Cada bloque es auditable de forma independiente."
+    Bloques (mostrados con número 01-05):
+      01 Criticidad Operativa
+      02 Urgencia Financiera
+      03 Calidad Documental
+      04 Riesgo / Excepción
+      05 Ajuste por Presupuesto
+    SVG pentagrama (ScoreWheel): pentágono con esos cinco labels en los vértices, círculo central con "SCORE" en accent-deep.
+
+  Disclaimer al final: "El sistema no toma la decisión final de pago. Genera una recomendación asistida y explicable que el revisor humano aprueba, ajusta o rechaza."
+
+  ===== CIERRE =====
+  H2: "Tu próximo miércoles puede verse diferente."
+  Subtítulo: "Entra al sistema, revisa el ciclo abierto y deja que el prereporte semanal haga el primer recorrido por ti."
+  CTA: "Iniciar sesión →"
+  Nota: "Acceso solo para usuarios autorizados de la fase de validación."
+
+  ===== FOOTER =====
+  Surface dark (#0F172A), texto blanco / blanco translúcido.
+  "RAI Decisión · v0.1.0 · 2026"
+-->
+
+</body>
+</html>
